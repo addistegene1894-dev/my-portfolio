@@ -20,42 +20,44 @@
         Addis Tegene logo
     </canvas>
 
-    <h1>Hello, I am Addis Tegene</h1>
-
     <img src="images/profile photo.jpg"
          alt="Portrait of Addis Tegene"
          width="200"
          height="200">
 
-    <p>This is my portfolio website.</p>
-    <p class="tagline">Third-Year Software Engineering Student | Aspiring Full-Stack Developer</p>
+    <div class="hero-text">
+        <h1>Hello, I am Addis Tegene</h1>
 
-    <button type="button"
-        class="btn"
-        onclick="document.getElementById('hireDialog').showModal()">
-        Hire me
-    </button>
-
-    <dialog id="hireDialog">
-        <h2>Available for Internships</h2>
-
-        <p>
-            I am available for internships and freelance web projects
-            from June 2027.
-        </p>
-
-        <p>
-            <a href="#contact">Send me a message</a>
-            or
-            <a href="files/cv.pdf" download>download my <abbr title="Curriculum Vitae">CV</abbr></a>.
-        </p>
+        <p>This is my portfolio website.</p>
+        <p class="tagline">Third-Year Software Engineering Student | Aspiring Full-Stack Developer</p>
 
         <button type="button"
             class="btn"
-            onclick="document.getElementById('hireDialog').close()">
-            Close
+            onclick="document.getElementById('hireDialog').showModal()">
+            Hire me
         </button>
-    </dialog>
+
+        <dialog id="hireDialog">
+            <h2>Available for Internships</h2>
+
+            <p>
+                I am available for internships and freelance web projects
+                from June 2027.
+            </p>
+
+            <p>
+                <a href="#contact">Send me a message</a>
+                or
+                <a href="files/cv.pdf" download>download my <abbr title="Curriculum Vitae">CV</abbr></a>.
+            </p>
+
+            <button type="button"
+                class="btn"
+                onclick="document.getElementById('hireDialog').close()">
+                Close
+            </button>
+        </dialog>
+    </div>
 </header>
 
 <nav>
@@ -163,26 +165,26 @@
 
         <h3>Skill Levels</h3>
 
-        <p>
+        <p class="skill-row">
             <label for="lvl-html">HTML:</label>
             <meter id="lvl-html" value="0.75" min="0" max="1">75%</meter>
             75%
         </p>
 
-        <p>
+        <p class="skill-row">
             <label for="lvl-css">CSS:</label>
             <meter id="lvl-css" value="0.60" min="0" max="1">60%</meter>
             60%
         </p>
 
-        <p>
+        <p class="skill-row">
             <label for="lvl-js">JavaScript:</label>
             <meter id="lvl-js" value="0.25" min="0" max="1"
                    low="0.3" high="0.7" optimum="1">25%</meter>
             25%
         </p>
 
-        <p>
+        <p class="skill-row">
             <label for="lvl-cpp">C++:</label>
             <meter id="lvl-cpp" value="0.65" min="0" max="1">65%</meter>
             65%
@@ -254,7 +256,7 @@
         </article>
 
         <article id="library" class="card">
-            <h3>Library Management System <span class="badge">New</span></h3>
+            <h3>Library Management System</h3>
 
             <img src="images/project-library.png"
                  alt="Library management system project screenshot"
@@ -415,37 +417,39 @@ int main() {
             Ethiopia
         </p>
 
-        <p>
-            Email:
-            <a href="mailto:addistegene5537@gmail.com">
-                addistegene5537@gmail.com
-            </a>
-        </p>
+        <div class="contact-links">
+            <p>
+                Email:
+                <a href="mailto:addistegene5537@gmail.com">
+                    addistegene5537@gmail.com
+                </a>
+            </p>
 
-        <p>
-            Phone:
-            <a href="tel:+251954530661">+251&nbsp;954&nbsp;530&nbsp;661</a>
-        </p>
+            <p>
+                Phone:
+                <a href="tel:+251954530661">+251&nbsp;954&nbsp;530&nbsp;661</a>
+            </p>
 
-        <p>
-            GitHub:
-            <a href="https://github.com/addistegene1894-dev">
-                github.com/addistegene1894-dev
-            </a>
-        </p>
+            <p>
+                GitHub:
+                <a href="https://github.com/addistegene1894-dev">
+                    github.com/addistegene1894-dev
+                </a>
+            </p>
 
-        <p>
-            LinkedIn:
-            <a href="https://www.linkedin.com/in/addis-tegene">
-                linkedin.com/in/addistegene
-            </a>
-        </p>
+            <p>
+                LinkedIn:
+                <a href="https://www.linkedin.com/in/addis-tegene">
+                    linkedin.com/in/addistegene
+                </a>
+            </p>
 
-        <p>
-            <a href="files/cv.pdf" download>
-                Download my CV (PDF)
-            </a>
-        </p>
+            <p>
+                <a href="files/cv.pdf" download>
+                    Download my CV (PDF)
+                </a>
+            </p>
+        </div>
 
         <h3>Connect with me</h3>
 
