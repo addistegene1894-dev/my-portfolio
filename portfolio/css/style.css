@@ -66,6 +66,8 @@ footer {
     align-items: center;
     padding: 1.5rem 1rem;
     margin-top: 3rem;
+     background-color: #0f172a;
+    color: white;
 }
 
 footer p {
