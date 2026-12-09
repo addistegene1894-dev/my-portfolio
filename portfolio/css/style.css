@@ -29,6 +29,8 @@ body {
     line-height: 1.6;
 }
 
+/* ---------- Layout ---------- */
+
 main {
     max-width: 700px;
     margin: 0 auto;
@@ -38,22 +40,15 @@ main {
 header {
     text-align: center;
     padding: 2rem 1rem;
-
-    background-image:
-        url("../images/pattern.png"),
-        linear-gradient(135deg, #2563eb, #0b2d55);
-    color: white;
 }
 
 footer {
     text-align: center;
     padding: 1.5rem 1rem;
     margin-top: 3rem;
-
-    /* Lab 20: Dark footer */
-    background-color: #22313f;
-    color: rgba(255, 255, 255, 0.8);
 }
+
+/* ---------- Headings ---------- */
 
 h1, h2, h3 {
     line-height: 1.2;
@@ -88,6 +83,8 @@ h3 {
     color: #1e40af;
     font-size: 1.2rem;
 }
+
+/* ---------- Display & Alignment ---------- */
 
 #logo,
 header img {
@@ -126,27 +123,9 @@ label[for^="lvl"] {
     letter-spacing: 1px;
 }
 
-header h1 {
-    color: white;
-}
-
-header .tagline {
-    color: rgba(255, 255, 255, 0.85);
-}
-
-header nav a:link,
-header nav a:visited {
-    color: white;
-    border-color: rgba(255, 255, 255, 0.6);
-}
-
-header nav a:hover {
-    background-color: rgba(255, 255, 255, 0.15);
-}
+/* ---------- Buttons ---------- */
 
 .btn {
-    background-image: linear-gradient(135deg, #2563eb, #1d4ed8);
-
     background-color: #2563eb;
     color: white;
     font-family: inherit;
@@ -177,15 +156,7 @@ header nav a:hover {
     letter-spacing: 1px;
 }
 
-header .btn {
-    background-color: hsl(37, 91%, 55%);
-    background-image: none;
-    color: #22313f;
-}
-
-header .btn:hover {
-    background-color: #e59a06;
-}
+/* ---------- Spacing & Borders ---------- */
 
 section,
 aside {
@@ -195,15 +166,10 @@ aside {
 
 aside {
     border-left: 6px solid hsl(37, 91%, 55%);
-
-    background-image: radial-gradient(
-        circle at top left,
-        #fff3dc,
-        white 70%
-    );
 }
 
 .card {
+    position: relative;
     background-color: white;
     padding: 1rem 1.5rem;
     margin: 1rem 0;
@@ -212,12 +178,14 @@ aside {
     border-radius: 8px;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    /* Lab 21 */
+    overflow: auto;
 }
 
 .card:hover {
     transform: translateY(-3px);
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-    background-color: #f1f5f9;
 }
 
 .card img,
@@ -225,14 +193,6 @@ video {
     display: block;
     max-width: 100%;
     height: auto;
-}
-
-.card img {
-    opacity: 0.85;
-}
-
-.card:hover img {
-    opacity: 1;
 }
 
 iframe {
@@ -245,6 +205,8 @@ fieldset {
     padding: 1rem;
     border: 2px solid #d5dde8;
 }
+
+/* ---------- Form Controls ---------- */
 
 input[type="text"],
 input[type="email"],
@@ -265,23 +227,12 @@ abbr[title] {
 }
 
 #contact {
-    background-image:
-        linear-gradient(
-            rgba(255, 255, 255, 0.88),
-            rgba(255, 255, 255, 0.88)
-        ),
-        url("../images/contact-bg.jpg");
-
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    background-color: #eff6ff;
     padding: 2rem;
     border-radius: 12px;
 }
 
-dialog::backdrop {
-    background-color: rgba(11, 45, 85, 0.6);
-}
+/* ---------- Text & Links ---------- */
 
 .card > p {
     color: #5a6b7d;
@@ -315,10 +266,25 @@ a[href$=".html"]::after {
     content: " →";
 }
 
-a:link { color: #2563eb; }
-a:visited { color: #5b21b6; }
-a:hover { color: #d97706; text-decoration: underline; }
-a:active { color: #b91c1c; }
+/* Lab 22: Navigation link selectors */
+
+nav a:link,
+nav a:visited {
+    color: white;
+}
+
+nav a:hover {
+    color: #f59e0b;
+    text-decoration: underline;
+
+    /* Your turn: lift the link slightly */
+    position: relative;
+    top: -3px;
+}
+
+a:active {
+    color: #b91c1c;
+}
 
 mark {
     background-color: rgba(245, 158, 11, 0.25);
@@ -352,6 +318,8 @@ pre code {
     padding: 0;
 }
 
+/* ---------- Tables ---------- */
+
 table {
     border-collapse: collapse;
     margin: 1rem 0;
@@ -370,6 +338,8 @@ caption {
     padding: 0.5rem;
 }
 
+/* ---------- Lists ---------- */
+
 tbody tr:nth-child(even) {
     background-color: #eef2f7;
 }
@@ -382,12 +352,7 @@ ol li:first-child {
     font-weight: 600;
 }
 
-
-/* ==========================================
-   Chapter 3 Part II
-   ========================================== */
-
-/* ---------- Lab 21: Float and overflow ---------- */
+/* ---------- Lab 21: Float & Overflow ---------- */
 
 .screenshot {
     float: left;
@@ -395,24 +360,79 @@ ol li:first-child {
     margin: 0 1.5rem 1rem 0;
 }
 
-/* Stop the wrap after the screenshot */
-
 .card h3,
 .card details {
     clear: both;
 }
-
-/* Make the card contain its floated image */
-
-.card {
-    overflow: auto;
-}
-
-/* Dark scrollable code box */
 
 pre {
     background-color: #22313f;
     color: #e4e9f0;
     padding: 1rem;
     overflow: auto;
+}
+
+/* ==========================================
+   LAB 22 — Position, z-index, and centring
+   ========================================== */
+
+/* Part A: Sticky navigation */
+
+body > nav {
+    position: sticky;
+    top: 0;
+    background-color: #0b2d55;
+    text-align: center;
+    padding: 0.5rem;
+
+    /* Part D: Keep navigation above page content */
+    z-index: 100;
+}
+
+/* Part B: Fixed Back to Top link */
+
+a.back-to-top {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background-color: hsl(37, 91%, 55%);
+    color: #22313f;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+
+    /* Part D: Keep button above page content */
+    z-index: 100;
+}
+
+/* Part C: New badge on the project card */
+
+.badge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background-color: hsl(37, 91%, 55%);
+    color: #22313f;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem;
+}
+
+/* Part E: Centre the thank-you message */
+
+.thanks-page {
+    position: relative;
+    min-height: 60vh;
+}
+
+.thanks-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 420px;
+    padding: 2rem;
+    background-color: white;
+    border: 1px solid #d5dde8;
+    text-align: center;
 }

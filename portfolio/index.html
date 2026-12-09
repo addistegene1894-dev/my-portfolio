@@ -15,7 +15,7 @@
 
 <body>
 
-<header>
+<header id="top">
     <canvas id="logo" width="120" height="120">
         Addis Tegene logo
     </canvas>
@@ -56,16 +56,16 @@
             Close
         </button>
     </dialog>
-
-    <nav>
-        <a href="index.html#about">About</a>
-        <a href="index.html#skills">Skills</a>
-        <a href="index.html#projects">Projects</a>
-        <a href="index.html#education">Education</a>
-        <a href="index.html#contact">Contact</a>
-        <a href="project.html">All Projects</a>
-    </nav>
 </header>
+
+<nav>
+    <a href="index.html#about">About</a>
+    <a href="index.html#skills">Skills</a>
+    <a href="index.html#projects">Projects</a>
+    <a href="index.html#education">Education</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="project.html">All Projects</a>
+</nav>
 
 <main>
 
@@ -254,7 +254,7 @@
         </article>
 
         <article id="library" class="card">
-            <h3>Library Management System</h3>
+            <h3>Library Management System <span class="badge">New</span></h3>
 
             <img src="images/project-library.png"
                  alt="Library management system project screenshot"
@@ -304,7 +304,6 @@
         </p>
 
         <pre><code>for (int i = 0; i &lt; 3; i++) {
-    // this loop prints a greeting three times, once for each value of i
     cout &lt;&lt; "Hello " &lt;&lt; i &lt;&lt; endl;
 }</code></pre>
 
@@ -603,6 +602,8 @@ int main() {
     <p>&copy; 2026 Addis Tegene. All rights reserved.</p>
     <p>Last updated: <time datetime="2026-11-05">5 November 2026</time></p>
 </footer>
+
+<a href="#top" class="back-to-top">↑ Top</a>
 
 <script>
     const canvas = document.getElementById('logo');
