@@ -1,7 +1,9 @@
 
-/* ==========================================
+ /*
+   ==========================================
    Portfolio stylesheet — Addis Tegene
-   ========================================== */
+   ==========================================
+ */
 
 /* ---------- Variables ---------- */
 
@@ -28,6 +30,7 @@ html {
     font-size: 16px;
 }
 
+
 body {
     margin: 0;
     background-color: var(--bg);
@@ -46,6 +49,7 @@ main {
 }
 
 header {
+    background-image: url("../images/pattern.png");
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -202,6 +206,7 @@ nav a {
     font-weight: 600;
     text-transform: uppercase;
     font-size: 0.9rem;
+     color: #ffffff;
 }
 
 nav a::after {
@@ -259,7 +264,6 @@ label[for^="lvl"] {
     border-radius: var(--radius);
     cursor: pointer;
     font-weight: 500;
-    transition: background-color 0.2s ease;
 }
 
 .btn:hover {
@@ -310,12 +314,7 @@ aside {
     border-left: 4px solid var(--accent);
     border-radius: var(--radius);
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card img,
@@ -323,6 +322,17 @@ video {
     display: block;
     max-width: 100%;
     height: auto;
+}
+
+.card img {
+    transition: opacity 0.3s ease;
+}
+
+@media (hover: hover) {
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
 }
 
 iframe {
@@ -429,8 +439,8 @@ blockquote {
     color: #334155;
 }
 
-code,
-pre {
+code
+ {
     font-family: 'Courier New', monospace;
     background-color: #e2e8f0;
     padding: 0.2em 0.4em;
@@ -472,7 +482,7 @@ ol li:first-child {
     font-weight: 600;
 }
 
-/* ---------- Lab 24: Grid ---------- */
+/* ---------- Grid ---------- */
 
 .project-grid {
     display: grid;
@@ -568,47 +578,67 @@ textarea {
     }
 }
 
-/* ---------- Dark mode ---------- */
+/* ---------- Lab 27: Transitions and animations ---------- */
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --primary: #6ea8ff;
-        --text: #e4e9f0;
-        --muted: #a9b6c6;
-        --bg: #0f1722;
-        --surface: #1b2635;
-        --border: #2c3a4d;
-        --overlay: rgba(15, 23, 34, 0.9);
-        --glow: #3a2e17;
+.btn,
+nav a {
+    transition: background-color 0.3s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
     }
 
-    mark {
-        color: var(--text);
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-text {
+    animation: fadeUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
     }
 
-    h2,
-    h3,
-    blockquote {
-        color: var(--text);
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#logo {
+    animation: spin 1s ease-out;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
     }
 
-    a:visited {
-        color: #b9a0ff;
+    50% {
+        transform: scale(1.15);
     }
 
-    #contact {
-        background-color: var(--surface);
-        color: var(--text);
+    100% {
+        transform: scale(1);
     }
+}
 
-    tbody tr:nth-child(even) {
-        background-color: #243247;
-    }
+.badge {
+    animation: pulse 1.5s ease-in-out infinite;
+}
 
-    code,
-    pre {
-        background-color: #263449;
-        color: var(--text);
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
     }
 }
 
