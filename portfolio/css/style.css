@@ -4,13 +4,14 @@
    ========================================== */
 
 /* ---------- Variables ---------- */
+
 :root {
-    --primary: #1f5fa8;
+    --primary: #2563eb;
     --primary-dark: #0b2d55;
-    --accent: hsl(37, 91%, 55%);
-    --text: #22313f;
+    --accent: #f59e0b;
+    --text: #0f172a;
     --muted: #5a6b7d;
-    --bg: #f4f6f9;
+    --bg: #f8fafc;
     --surface: white;
     --border: #d5dde8;
     --overlay: rgba(255, 255, 255, 0.88);
@@ -29,8 +30,8 @@ html {
 
 body {
     margin: 0;
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: var(--bg);
+    color: var(--text);
     font-family: 'Inter', Arial, sans-serif;
     font-size: 1rem;
     line-height: 1.6;
@@ -110,8 +111,8 @@ header img {
     bottom: 1.5rem;
     z-index: 100;
     padding: 0.6rem 1rem;
-    background-color: #f59e0b;
-    color: #0f172a;
+    background-color: var(--accent);
+    color: var(--text);
     font-weight: 600;
     border-radius: 6px;
 }
@@ -166,7 +167,7 @@ h3 {
 }
 
 h1 {
-    color: #2563eb;
+    color: var(--primary);
     font-size: 2.5rem;
     font-weight: 700;
     text-shadow: 2px 2px 8px rgba(37, 99, 235, 0.15);
@@ -181,7 +182,7 @@ h2 {
 
 h2::before {
     content: "// ";
-    color: #f59e0b;
+    color: var(--accent);
 }
 
 h2 + p::first-line {
@@ -248,7 +249,7 @@ label[for^="lvl"] {
 }
 
 .btn {
-    background-color: #2563eb;
+    background-color: var(--primary);
     color: white;
     font-family: inherit;
     font-size: 1rem;
@@ -285,8 +286,8 @@ label[for^="lvl"] {
     top: 0.75rem;
     right: 0.75rem;
     padding: 0.2rem 0.6rem;
-    background-color: #f59e0b;
-    color: #0f172a;
+    background-color: var(--accent);
+    color: var(--text);
     font-size: 0.75rem;
     border-radius: 4px;
 }
@@ -306,7 +307,7 @@ aside {
     padding: 1rem 1.5rem;
     margin: 1rem 0;
     border: 1px solid var(--border);
-    border-left: 4px solid #f59e0b;
+    border-left: 4px solid var(--accent);
     border-radius: var(--radius);
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -341,13 +342,11 @@ input[type="number"],
 input[type="date"],
 select,
 textarea {
-    border: 2px solid #2563eb;
+    border: 2px solid var(--primary);
     font-family: inherit;
     font-size: 1rem;
     padding: 0.4rem;
     border-radius: 4px;
-    background-color: var(--surface);
-    color: var(--text);
 }
 
 abbr[title] {
@@ -394,7 +393,7 @@ a[href$=".html"]::after {
 }
 
 a:link {
-    color: #2563eb;
+    color: var(--primary);
 }
 
 a:visited {
@@ -412,7 +411,7 @@ a:active {
 
 mark {
     background-color: rgba(245, 158, 11, 0.25);
-    color: #0f172a;
+    color: var(--text);
     padding: 0.1em 0.3em;
     border-radius: 4px;
 }
@@ -424,7 +423,7 @@ a {
 blockquote {
     font-size: 1.2em;
     font-style: italic;
-    border-left: 4px solid #2563eb;
+    border-left: 4px solid var(--primary);
     margin-left: 0;
     padding-left: 1rem;
     color: #334155;
@@ -500,4 +499,124 @@ dl {
 
 dd {
     margin: 0;
+}
+
+/* ---------- Lab 26: Responsive design ---------- */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+fieldset {
+    min-width: 0;
+}
+
+select,
+textarea {
+    max-width: 100%;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+@media (max-width: 900px) {
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    .hero-text,
+    .hero-text h1,
+    .hero-text .tagline {
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .project-grid,
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .screenshot {
+        float: none;
+        width: 100%;
+        margin: 0 0 1rem;
+    }
+
+    section,
+    aside {
+        padding: 1rem;
+    }
+
+    nav a {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.8rem;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+/* ---------- Dark mode ---------- */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary: #6ea8ff;
+        --text: #e4e9f0;
+        --muted: #a9b6c6;
+        --bg: #0f1722;
+        --surface: #1b2635;
+        --border: #2c3a4d;
+        --overlay: rgba(15, 23, 34, 0.9);
+        --glow: #3a2e17;
+    }
+
+    mark {
+        color: var(--text);
+    }
+
+    h2,
+    h3,
+    blockquote {
+        color: var(--text);
+    }
+
+    a:visited {
+        color: #b9a0ff;
+    }
+
+    #contact {
+        background-color: var(--surface);
+        color: var(--text);
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: #243247;
+    }
+
+    code,
+    pre {
+        background-color: #263449;
+        color: var(--text);
+    }
+}
+
+/* ---------- Your Turn: Touch screens ---------- */
+
+@media (pointer: coarse) {
+    .btn,
+    nav a {
+        min-height: 44px;
+    }
 }
