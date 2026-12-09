@@ -29,8 +29,6 @@ body {
     line-height: 1.6;
 }
 
-
-
 main {
     max-width: 700px;
     margin: 0 auto;
@@ -41,7 +39,6 @@ header {
     text-align: center;
     padding: 2rem 1rem;
 
-   
     background-image:
         url("../images/pattern.png"),
         linear-gradient(135deg, #2563eb, #0b2d55);
@@ -57,8 +54,6 @@ footer {
     background-color: #22313f;
     color: rgba(255, 255, 255, 0.8);
 }
-
-
 
 h1, h2, h3 {
     line-height: 1.2;
@@ -93,8 +88,6 @@ h3 {
     color: #1e40af;
     font-size: 1.2rem;
 }
-
-
 
 #logo,
 header img {
@@ -133,8 +126,6 @@ label[for^="lvl"] {
     letter-spacing: 1px;
 }
 
-
-
 header h1 {
     color: white;
 }
@@ -153,10 +144,7 @@ header nav a:hover {
     background-color: rgba(255, 255, 255, 0.15);
 }
 
-
-
 .btn {
-    
     background-image: linear-gradient(135deg, #2563eb, #1d4ed8);
 
     background-color: #2563eb;
@@ -189,7 +177,6 @@ header nav a:hover {
     letter-spacing: 1px;
 }
 
-
 header .btn {
     background-color: hsl(37, 91%, 55%);
     background-image: none;
@@ -200,8 +187,6 @@ header .btn:hover {
     background-color: #e59a06;
 }
 
-
-
 section,
 aside {
     margin: 2rem 0;
@@ -211,7 +196,6 @@ aside {
 aside {
     border-left: 6px solid hsl(37, 91%, 55%);
 
-   
     background-image: radial-gradient(
         circle at top left,
         #fff3dc,
@@ -236,14 +220,12 @@ aside {
     background-color: #f1f5f9;
 }
 
-
 .card img,
 video {
     display: block;
     max-width: 100%;
     height: auto;
 }
-
 
 .card img {
     opacity: 0.85;
@@ -264,8 +246,6 @@ fieldset {
     border: 2px solid #d5dde8;
 }
 
-
-
 input[type="text"],
 input[type="email"],
 input[type="number"],
@@ -284,7 +264,6 @@ abbr[title] {
     text-decoration: underline dotted;
 }
 
-
 #contact {
     background-image:
         linear-gradient(
@@ -300,13 +279,9 @@ abbr[title] {
     border-radius: 12px;
 }
 
-
-
 dialog::backdrop {
     background-color: rgba(11, 45, 85, 0.6);
 }
-
-
 
 .card > p {
     color: #5a6b7d;
@@ -377,8 +352,6 @@ pre code {
     padding: 0;
 }
 
-
-
 table {
     border-collapse: collapse;
     margin: 1rem 0;
@@ -397,8 +370,6 @@ caption {
     padding: 0.5rem;
 }
 
-
-
 tbody tr:nth-child(even) {
     background-color: #eef2f7;
 }
@@ -409,4 +380,39 @@ ul ul {
 
 ol li:first-child {
     font-weight: 600;
+}
+
+
+/* ==========================================
+   Chapter 3 Part II
+   ========================================== */
+
+/* ---------- Lab 21: Float and overflow ---------- */
+
+.screenshot {
+    float: left;
+    width: 45%;
+    margin: 0 1.5rem 1rem 0;
+}
+
+/* Stop the wrap after the screenshot */
+
+.card h3,
+.card details {
+    clear: both;
+}
+
+/* Make the card contain its floated image */
+
+.card {
+    overflow: auto;
+}
+
+/* Dark scrollable code box */
+
+pre {
+    background-color: #22313f;
+    color: #e4e9f0;
+    padding: 1rem;
+    overflow: auto;
 }
